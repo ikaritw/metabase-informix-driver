@@ -1,0 +1,31 @@
+info:
+  name: Metabase Informix Driver
+  version: 1.0.0
+  description: Allows Metabase to connect to IBM Informix databases.
+driver:
+  name: informix
+  display-name: Informix
+  lazy-load: true
+  parent: sql-jdbc
+  connection-properties:
+    - host
+    - merge:
+        - port
+        - default: 1526
+    - dbname
+    - name: server
+      display-name: INFORMIXSERVER
+      placeholder: "on_tcp"
+      required: true
+    - user
+    - password
+    - advanced-options-start
+    - merge:
+        - additional-options
+        - placeholder: "INFORMIXCONTIME=10;GL_DATE=%Y/%m/%d;IFX_USE_STRENC=true;NEWLOCALE=zh_tw,zh_tw;NEWCODESET=MS950,big5,57352;DB_LOCALE=zh_TW.57352;CLIENT_LOCALE=zh_TW.57352"
+    - default-advanced-options
+init:
+  - step: load-namespace
+    namespace: metabase.driver.informix
+  - step: register-jdbc-driver
+    class: com.informix.jdbc.IfxDriver

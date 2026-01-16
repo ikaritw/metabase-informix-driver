@@ -1,0 +1,23 @@
+# Build output
+target/
+*.jar
+
+# Clojure
+.cpcache/
+.nrepl-port
+.lein-*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# JDBC Driver (if using local JAR)
+libs/ifxjdbc.jar

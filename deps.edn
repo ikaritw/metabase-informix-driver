@@ -1,0 +1,9 @@
+{:paths
+ ["src" "resources"]
+
+ :deps
+ {;; Informix JDBC Driver
+  ;; 選項 1: 使用 Maven (如果可用)
+  com.ibm.informix/jdbc {:mvn/version "4.50.11"}
+  }
+}
